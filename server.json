@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tescommerce/store",
+  "title": "Tescommerce",
+  "description": "Run a Tescommerce online store: products, orders, stock, discounts, theme, and sales reports.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tescommerce.com/developers/claude",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.tescommerce.com/mcp"
+    }
+  ]
+}
