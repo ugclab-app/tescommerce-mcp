@@ -7,7 +7,7 @@
 | URL | `https://api.tescommerce.com/mcp` | `https://api.tescommerce.com/mcp/storefront/{store}` |
 | Who uses it | Store owner and admins | Anyone shopping at that store |
 | Sign-in | OAuth 2.1 with PKCE (S256) | None |
-| Tools | 100, by permission group | 5, all read-only |
+| Tools | 114, by permission group, and 5 prompts | 5, all read-only |
 | Guide | [tescommerce.com/developers/claude](https://tescommerce.com/developers/claude) | [tescommerce.com/developers/claude/shoppers](https://tescommerce.com/developers/claude/shoppers) |
 
 `{store}` is the store handle (for example `loom`) or its own domain (for example `shop.example.com`). The merchant turns the shopper connector on in the admin: Settings → Claude.
@@ -40,7 +40,15 @@ Only the store owner or an admin can connect. Access tokens last one hour; refre
 - Discounts, sales, email and Telegram campaigns, abandoned cart reminders
 - Shipping zones, tax and payment options, domains, team, automations
 
-Every write tool asks the merchant first when it changes many items, sends messages, or cannot be undone: the tool answers with a preview and runs only when called again with `confirm: true`.
+### What it can send, publish, delete, or change access to
+
+- **Sends:** email and Telegram campaigns, abandoned cart reminders, back-in-stock messages, staff invitations, and emails to a buyer when an order is shipped with a tracking number, an unpaid order is cancelled, a return is answered, or a subscription is cancelled.
+- **Publishes:** the theme, products, pages, blog posts, reviews, replies and answers, and the catalog to Meta and TikTok.
+- **Deletes:** products (30 days in the trash), shipping zones, automations, home page sections in the theme draft, and what the store wizard created.
+- **Payments:** makes payment links for buyers, records cash payments, and turns cash on delivery or pay later on or off. It does not move money.
+- **Changes access:** invites staff and changes their roles (store owner only).
+
+Bulk edits, campaigns, deleting products, shipping zones and automations, cancelling orders, publishing the theme, tax and payment settings, and staff access run only when the call has `confirm: true`; without it the tool changes nothing. `confirm` is sent by the assistant, so the merchant should also keep approval prompts on in the client. Other write tools take effect on the first call, for example one product's price, stock or status, a page, a promo code, a shipping rate, or marking an order shipped. Every tool that changes or deletes existing data has `destructiveHint: true`, so clients can ask before running it.
 
 **Not available through the connector:** refunds, store credit and bonus points, payouts, and AI image generation. These are done in the Tescommerce admin.
 

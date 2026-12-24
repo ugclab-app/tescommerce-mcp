@@ -12,7 +12,7 @@ We answer within 3 working days and tell you when the issue is fixed.
 - Only SHA-256 hashes of authorization codes, access tokens, and refresh tokens are stored. Refresh tokens rotate on every use.
 - A connection works only while the person who approved it is still the store owner or an admin.
 - Every token is bound to one store and to the permission groups the merchant chose. A tool outside those groups returns an error.
-- Tools that change many items, send messages, or cannot be undone return a preview first and run only with `confirm: true`. They carry `destructiveHint: true`.
+- Bulk edits, campaigns, deleting products, shipping zones and automations, order cancellations, theme publishing, tax and payment settings, and staff access need `confirm: true` in the call. Single edits take effect on the first call. Every tool that changes or deletes existing data carries `destructiveHint: true`.
 - HTML from the assistant is sanitized: no scripts, styles, event handlers, or iframes.
 - Links the assistant passes for photos are fetched with SSRF protection: public addresses only, redirects checked hop by hop, size limits.
 - Requests are rate limited per connection, per IP address, and per store.

@@ -4,16 +4,16 @@ Generated from the server's tool list. Every tool has a `title` and a `readOnlyH
 
 ## Merchant connector (`https://api.tescommerce.com/mcp`)
 
-100 tools. The merchant chooses which permission groups (scopes) to allow when connecting; a tool appears only when its scope is allowed.
+114 tools. The merchant chooses which permission groups (scopes) to allow when connecting; a tool appears only when its scope is allowed.
 
 | Tool | Title | Scope | Kind |
 |---|---|---|---|
 | `get_store` | Get store | `store:read` | read-only |
 | `get_theme` | Get theme design | `store:read` | read-only |
 | `get_home_section` | Get home page section | `store:read` | read-only |
-| `update_theme` | Change theme design | `theme:write` | write |
-| `update_menu` | Change site menu | `theme:write` | write |
-| `update_home_section` | Change home page section | `theme:write` | write |
+| `update_theme` | Change theme design | `theme:write` | write, destructive |
+| `update_menu` | Change site menu | `theme:write` | write, destructive |
+| `update_home_section` | Change home page section | `theme:write` | write, destructive |
 | `publish_theme` | Publish theme | `theme:write` | write, destructive |
 | `list_products` | List products | `store:read` | read-only |
 | `get_product` | Get product | `store:read` | read-only |
@@ -39,6 +39,11 @@ Generated from the server's tool list. Every tool has a `title` and a `readOnlyH
 | `list_low_stock` | Low stock | `store:read` | read-only |
 | `search_customers` | Find customers | `customers:read` | read-only |
 | `get_customer` | Get customer | `customers:read` | read-only |
+| `create_draft_order` | Create order for a buyer | `orders:write` | write |
+| `create_payment_link` | Payment link for an order | `orders:write` | write, destructive |
+| `mark_order_paid` | Record cash payment | `orders:write` | write, destructive |
+| `list_returns` | List returns | `store:read` | read-only |
+| `update_return` | Approve, decline or receive a return | `orders:write` | write, destructive |
 | `list_discounts` | List discounts | `store:read` | read-only |
 | `create_discount_code` | Create promo code | `marketing:write` | write |
 | `update_discount_code` | Change promo code | `marketing:write` | write, destructive |
@@ -59,7 +64,7 @@ Generated from the server's tool list. Every tool has a `title` and a `readOnlyH
 | `update_tax_settings` | Change tax settings | `settings:write` | write, destructive |
 | `update_payment_options` | Change payment options | `settings:write` | write, destructive |
 | `list_customer_segments` | Customer segments and tags | `customers:read` | read-only |
-| `tag_customers` | Tag customers | `customers:write` | write |
+| `tag_customers` | Tag customers | `customers:write` | write, destructive |
 | `add_customer_note` | Add customer note | `customers:write` | write |
 | `list_customer_notes` | Customer notes | `customers:read` | read-only |
 | `export_customers` | Export customers | `customers:read` | read-only |
@@ -90,11 +95,11 @@ Generated from the server's tool list. Every tool has a `title` and a `readOnlyH
 | `start_store_wizard` | Draft a store from a description | `products:write` | write |
 | `get_store_wizard` | Get store wizard draft | `store:read` | read-only |
 | `apply_store_wizard` | Create the drafted store | `products:write` | write, destructive |
-| `cancel_store_wizard` | Drop a store wizard preview | `products:write` | write |
+| `cancel_store_wizard` | Drop a store wizard preview | `products:write` | write, destructive |
 | `undo_store_wizard` | Undo the store wizard | `products:write` | write, destructive |
 | `add_home_section` | Add a home page section | `theme:write` | write |
-| `move_home_section` | Move a home page section | `theme:write` | write |
-| `remove_home_section` | Remove a home page section | `theme:write` | write |
+| `move_home_section` | Move a home page section | `theme:write` | write, destructive |
+| `remove_home_section` | Remove a home page section | `theme:write` | write, destructive |
 | `create_blog_post` | Write a blog post | `content:write` | write |
 | `list_product_images` | Product photos | `store:read` | read-only |
 | `get_cohorts` | Customer cohorts | `store:read` | read-only |
@@ -104,12 +109,33 @@ Generated from the server's tool list. Every tool has a `title` and a `readOnlyH
 | `explain_sales_change` | Why sales changed | `store:read` | read-only |
 | `list_warehouses` | Warehouses | `store:read` | read-only |
 | `list_incoming_stock` | Incoming deliveries | `store:read` | read-only |
-| `receive_stock` | Receive a delivery | `products:write` | write |
+| `receive_stock` | Receive a delivery | `products:write` | write, destructive |
 | `transfer_stock` | Move stock between warehouses | `products:write` | write, destructive |
-| `receive_transfer` | Receive a transfer | `products:write` | write |
+| `receive_transfer` | Receive a transfer | `products:write` | write, destructive |
 | `forecast_stock` | When stock runs out | `store:read` | read-only |
+| `create_product_from_photo` | Create product from a photo | `products:write` | write |
+| `list_gift_cards` | Gift cards and balances | `store:read` | read-only |
+| `create_bundle` | Create product set | `products:write` | write |
+| `list_waiting_buyers` | Pre-orders and back-in-stock requests | `store:read` | read-only |
+| `notify_back_in_stock` | Tell waiting buyers it is back | `marketing:write` | write, destructive |
+| `list_subscriptions` | Product subscriptions and MRR | `store:read` | read-only |
+| `update_subscription` | Pause, resume or cancel a subscription | `orders:write` | write, destructive |
+| `list_product_questions` | Buyer questions about products | `store:read` | read-only |
+| `answer_product_question` | Answer a buyer question | `content:write` | write, destructive |
 
-Not available through the connector: refunds, store credit and bonus points, payouts, and AI image generation. Merchants do those in the Tescommerce admin.
+Not available through the connector: refunds (including refunds of returns), issuing gift cards, store credit and bonus points, payouts, and AI image generation. Merchants do those in the Tescommerce admin.
+
+### Prompts
+
+Ready-made requests that Claude shows as buttons. Titles follow the store's language (Russian for ru, ky, kk and uz stores).
+
+| Prompt | Title | Arguments |
+|---|---|---|
+| `morning_report` | Morning report / Утренний отчёт | none |
+| `prepare_sale` | Prepare a sale / Подготовь распродажу | `discount`, `until`, `products` (all optional) |
+| `review_feedback` | Go through reviews / Разбери отзывы | `product` (optional) |
+| `answer_buyer_questions` | Answer buyer questions / Ответь на вопросы покупателей | none |
+| `order_from_chat` | Order from a chat / Заказ из переписки | `request` (required) |
 
 ## Shopper connector (`https://api.tescommerce.com/mcp/storefront/{store}`)
 
